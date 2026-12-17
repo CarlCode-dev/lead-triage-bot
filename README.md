@@ -6,7 +6,16 @@
 
 > Small businesses lose customers because a ready-to-buy message sits unread between ten spam emails. This bot makes sure the hot ones get answered first.
 
-![Python](https://img.shields.io/badge/Python-3.15-3776AB) ![Gemini](https://img.shields.io/badge/AI-Gemini-4285F4) ![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC) ![Cost](https://img.shields.io/badge/running%20cost-%E2%82%B10-1e9e5a)
+[![Lead inbox dashboard: leads sorted by urgency with the AI summary and a suggested reply](docs/images/dashboard.png)](https://carlcode-dev.github.io/lead-triage-bot/)
+
+<details>
+<summary><b>More screenshots</b>: the n8n-style workflow page</summary>
+
+[![Workflow page: Google Form, spam guard, Gemini, Sheets and Discord as connected steps](docs/images/workflow.png)](https://carlcode-dev.github.io/lead-triage-bot/#workflow)
+
+</details>
+
+![Python](https://img.shields.io/badge/Python-3.15-3776AB) ![Gemini](https://img.shields.io/badge/AI-Gemini-4285F4) ![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC) ![n8n](https://img.shields.io/badge/also%20in-n8n-EA4B71) ![Cost](https://img.shields.io/badge/running%20cost-%E2%82%B10-1e9e5a)
 
 ## How it works
 
@@ -40,6 +49,10 @@ flowchart LR
 [`web/`](web/) is a lead inbox for the business owner: leads sorted by urgency, the AI summary, an editable reply and one-click "Reply by email". It has light and dark themes, keyboard shortcuts, and works on phones. Its **Workflow** page shows the bot as an n8n-style diagram you can click through, with a "Run demo" that follows one lead through every step.
 
 Online it shows **sample data**. On your own computer it shows your real leads (see below), which never leave your machine.
+
+## Also built in n8n
+
+The same bot also exists as a no-code **n8n** workflow, with the same prompt, spam rules and Sheet columns: [`n8n/`](n8n/). Import [`lead-triage.workflow.json`](n8n/lead-triage.workflow.json) into a free self-hosted n8n, then add 3 credentials (steps in [`n8n/README.md`](n8n/README.md)). That one project shows both ways clients usually ask for automation: **custom code** or **n8n**.
 
 ## Design choices
 

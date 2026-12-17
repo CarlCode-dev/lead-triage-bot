@@ -78,3 +78,11 @@ uv run pytest
 ## Cost
 
 ₱0. Gemini API free tier, Google Sheets API, Discord webhooks and GitHub Actions (unlimited minutes on public repositories) are all free.
+
+## Contact
+
+Built by **Carl**, open to freelance automation work and software engineering roles.
+
+📧 **[dignoscarlito123@gmail.com](mailto:dignoscarlito123@gmail.com)** · 🐙 [github.com/CarlCode-dev](https://github.com/CarlCode-dev)
+
+Want a bot like this for your business (lead sorting, form automation, AI + Google Sheets + Discord/Slack)? Send me a message.

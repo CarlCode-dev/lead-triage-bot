@@ -2,6 +2,8 @@
 
 **An AI assistant for a small business inbox.** Every 15 minutes it reads new messages from a website contact form, asks **Gemini AI** to sort each one (Hot lead, Warm lead, Support or Spam), rates how urgent it is, writes a one-line summary and drafts a reply. It saves everything to Google Sheets and pings the owner on **Discord** about the leads that matter.
 
+**🔗 [Live demo dashboard](https://carlcode-dev.github.io/lead-triage-bot/)** (sample data) · [How it works (interactive)](https://carlcode-dev.github.io/lead-triage-bot/#workflow)
+
 > Small businesses lose customers because a ready-to-buy message sits unread between ten spam emails. This bot makes sure the hot ones get answered first.
 
 ![Python](https://img.shields.io/badge/Python-3.15-3776AB) ![Gemini](https://img.shields.io/badge/AI-Gemini-4285F4) ![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC) ![Cost](https://img.shields.io/badge/running%20cost-%E2%82%B10-1e9e5a)

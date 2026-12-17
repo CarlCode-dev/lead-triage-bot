@@ -1,6 +1,7 @@
 # Runs the bot every 15 minutes on GitHub's free servers.
 # Needs 4 repository secrets (Settings → Secrets and variables → Actions):
 #   GEMINI_API_KEY, SHEET_ID, GOOGLE_SERVICE_ACCOUNT_JSON (whole key file), DISCORD_WEBHOOK_URL
+# and 1 repository variable to switch it on: BOT_ENABLED = true
 name: Triage new leads
 
 on:
@@ -17,6 +18,8 @@ permissions:
 
 jobs:
   triage:
+    # Off until you add the secrets and set the repository variable BOT_ENABLED = true
+    if: ${{ vars.BOT_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

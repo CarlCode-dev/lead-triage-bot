@@ -100,7 +100,8 @@ Open `.env` in Notepad or VS Code. You'll fill it in as you go.
    - `SHEET_ID`
    - `DISCORD_WEBHOOK_URL`
    - `GOOGLE_SERVICE_ACCOUNT_JSON`: open `secrets/service-account.json`, copy **everything** in it, and paste it as the value
-3. Optional, on the **Variables** tab next to Secrets: `MAX_AI_CALLS_PER_DAY` = `200` (or lower).
+3. Switch the bot on: open the **Variables** tab (next to Secrets), then **New repository variable**: name `BOT_ENABLED`, value `true`. (Until you do this, the timer does nothing, so you get no failure emails.)
+   Optional, same tab: `MAX_AI_CALLS_PER_DAY` = `200` (or lower).
 4. **Actions** tab, then **Triage new leads**, then **Run workflow** to test. After that it runs by itself every 15 minutes.
 
 > 🔓 The repo is public (so recruiters can see it), but anyone can also read its **Actions logs**. The bot only prints row numbers and categories there, never names or messages. GitHub hides secret values in logs automatically.

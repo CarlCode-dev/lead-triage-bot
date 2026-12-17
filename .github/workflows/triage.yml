@@ -1,0 +1,34 @@
+# Runs the bot every 15 minutes on GitHub's free servers.
+# Needs 4 repository secrets (Settings → Secrets and variables → Actions):
+#   GEMINI_API_KEY, SHEET_ID, GOOGLE_SERVICE_ACCOUNT_JSON (whole key file), DISCORD_WEBHOOK_URL
+name: Triage new leads
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # GitHub may start it a few minutes late when busy
+  workflow_dispatch:          # adds a "Run workflow" button for manual runs
+
+concurrency:
+  group: triage               # never two runs at once (no double alerts)
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - name: Sort new leads
+        run: uv run --frozen lead-triage-bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          MAX_AI_CALLS_PER_DAY: ${{ vars.MAX_AI_CALLS_PER_DAY }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          WORKSHEET_NAME: ${{ vars.WORKSHEET_NAME || 'Form Responses 1' }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

@@ -4,6 +4,10 @@
 
 **🔗 [Live demo dashboard](https://carlcode-dev.github.io/lead-triage-bot/)** (sample data) · [How it works (interactive)](https://carlcode-dev.github.io/lead-triage-bot/#workflow)
 
+**🎥 35-second demo:** a form message is sorted by AI in n8n, saved to Google Sheets and sent to Discord.
+
+https://github.com/user-attachments/assets/e72a68b2-916d-482e-a9f2-6482f125736d
+
 > Small businesses lose customers because a ready-to-buy message sits unread between ten spam emails. This bot makes sure the hot ones get answered first.
 
 [![Lead inbox dashboard: leads sorted by urgency with the AI summary and a suggested reply](docs/images/dashboard.png)](https://carlcode-dev.github.io/lead-triage-bot/)

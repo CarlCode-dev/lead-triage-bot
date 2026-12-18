@@ -288,7 +288,9 @@
       "parameters": {
         "authentication": "webhook",
         "content": "={{ $json.category === 'Hot Lead' ? '🔥' : $json.category === 'Support' ? '🛠️' : '🌤️' }} **{{ $json.category }}** · {{ $json.name }} (urgency {{ $json.urgency }}/5)\n{{ $json.summary }}\n\n**Suggested reply:** {{ $json.reply }}",
-        "options": {}
+        "options": {
+          "username": "Lead Triage Bot"
+        }
       },
       "id": "discord-alert"
     }

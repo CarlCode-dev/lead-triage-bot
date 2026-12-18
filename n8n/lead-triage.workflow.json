@@ -22,6 +22,17 @@
       "id": "every-15-minutes"
     },
     {
+      "name": "Run now (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        480
+      ],
+      "parameters": {},
+      "id": "run-now-test"
+    },
+    {
       "name": "Read form responses",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -284,6 +295,17 @@
   ],
   "connections": {
     "Every 15 minutes": {
+      "main": [
+        [
+          {
+            "node": "Read form responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run now (test)": {
       "main": [
         [
           {

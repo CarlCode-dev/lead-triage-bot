@@ -8,6 +8,7 @@ File: [`lead-triage.workflow.json`](lead-triage.workflow.json) (import it into n
 ```mermaid
 flowchart LR
     T((Every 15 min)) --> R[Read form responses]
+    M((Run now<br/>test button)) --> R
     R --> G[Spam guard<br/>Code node]
     G --> N{Needs AI?}
     N -- yes --> AI[Gemini: sort the lead<br/>HTTP Request]
@@ -27,7 +28,7 @@ flowchart LR
 | AI | Gemini SDK + Pydantic | HTTP Request to Gemini with a JSON schema |
 | Checking the AI's answer | Pydantic model | "Read AI answer" Code node |
 | Daily AI limit | Yes (200/day) | No: max 20 leads per run, 4.5 s apart |
-| Tests | 30 pytest tests | Code nodes tested with fake rows in Node.js |
+| Tests | 30 pytest tests | Code nodes tested with fake rows in Node.js, plus a full run in n8n 2.50.15 on a real Sheet |
 
 Same prompt, same spam rules, same 5 Sheet columns, so you can switch between the two.
 
@@ -37,7 +38,7 @@ Same prompt, same spam rules, same 5 Sheet columns, so you can switch between th
    ```powershell
    npx n8n
    ```
-   Open http://localhost:5678 and create the local owner account. n8n supports Node.js 20–24: if `npx n8n` complains about your Node version, install Node 22 LTS from nodejs.org.
+   Open http://localhost:5678 and create the local owner account. Use **Node.js 24 LTS**: on newer, non-LTS Node versions some of n8n's add-ons have no ready-made build and the install fails. If your main Node is newer, download the portable Node 24 zip from nodejs.org and use it just for n8n.
 2. **Import:** top right **⋯ → Import from File** → pick `lead-triage.workflow.json`.
 3. **Add 3 credentials.** Each node with a red warning needs one; click the node, then **Credential → Create new**:
 
@@ -49,7 +50,7 @@ Same prompt, same spam rules, same 5 Sheet columns, so you can switch between th
 
    Keys stay inside your own n8n. They are never in this file.
 4. In both Google Sheets nodes, replace `PASTE_YOUR_SHEET_ID` with your Sheet ID (the long part of the Sheet's URL).
-5. Click **Test workflow**. New form rows get the 5 AI columns, and real leads ping Discord.
+5. Click **Test workflow** (it starts from the **Run now (test)** node). New form rows get the 5 AI columns, and real leads ping Discord.
 6. To run it every 15 minutes, switch the workflow to **Active** (top right). n8n must stay running for that.
 
 > Run only **one** version at a time (Python on GitHub **or** n8n), or both will try to sort the same new rows.

@@ -5,6 +5,8 @@ Google Form → Sheet → spam guard → Gemini → save results → Discord ale
 
 File: [`lead-triage.workflow.json`](lead-triage.workflow.json) (import it into n8n).
 
+![The workflow in the n8n editor](../docs/images/n8n-workflow.png)
+
 ```mermaid
 flowchart LR
     T((Every 15 min)) --> R[Read form responses]

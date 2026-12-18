@@ -54,6 +54,8 @@ Online it shows **sample data**. On your own computer it shows your real leads (
 
 The same bot also exists as a no-code **n8n** workflow, with the same prompt, spam rules and Sheet columns: [`n8n/`](n8n/). Import [`lead-triage.workflow.json`](n8n/lead-triage.workflow.json) into a free self-hosted n8n, then add 3 credentials (steps in [`n8n/README.md`](n8n/README.md)). That one project shows both ways clients usually ask for automation: **custom code** or **n8n**.
 
+![The Lead Triage Bot as an n8n workflow: timer, read sheet, spam guard, Gemini, save results and Discord alert](docs/images/n8n-workflow.png)
+
 ## Design choices
 
 - **Structured output, not free text.** Gemini must answer in a fixed JSON schema, so the bot never has to guess what the AI meant.
